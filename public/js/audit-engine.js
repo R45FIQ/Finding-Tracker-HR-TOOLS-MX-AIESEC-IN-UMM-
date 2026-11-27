@@ -178,13 +178,13 @@
       dept: 'iGV'
     },
     'iGV-QAPD': {
-      name: 'Adriyan',
+      name: 'Aqila',
       role: 'Quality Assurance & Product Development Team Leader (iGV)',
       title: 'Team Leader',
       dept: 'iGV'
     },
     'iGV-IRCX': {
-      name: 'Aqila',
+      name: 'Adriyan',
       role: 'IR & Customer Experience Team Leader (iGV)',
       title: 'Team Leader',
       dept: 'iGV'
@@ -192,8 +192,8 @@
 
     // Outgoing Exchange (oGX)
     'oGX-MB': {
-      name: 'LCVP oGX',
-      role: 'LCVP Outgoing Exchange',
+      name: 'Naura Nadifa',
+      role: 'LCVP OGX / Team Leader VP OGX',
       title: 'LCVP',
       dept: 'oGX'
     },

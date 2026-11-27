@@ -342,7 +342,14 @@
     'yasmin': 'Yasmin Raisya Fedora',
     'kinas': 'Tanjung Kinasih Wilujeng',
     'dezva': 'Dezvananda Namzha Santoso',
-    'naura': 'Naura Nadifa'
+    'naura': 'Naura Nadifa',
+    'nadifa': 'Naura Nadifa',
+    'naura nadifa': 'Naura Nadifa',
+    'naura nadifa mustafa': 'Naura Nadifa',
+    'lcvp ogx': 'Naura Nadifa',
+    'team leader vp ogx': 'Naura Nadifa',
+    'tl vp ogx': 'Naura Nadifa',
+    'vp ogx': 'Naura Nadifa'
   };
 
   function canonicalLeaderName(name) {
@@ -411,6 +418,12 @@
         } else if (tlDept === 'FGL') {
           supervisor = 'Dimas Fadhliansyah N';
           supervisorRole = 'LCVP FGL';
+        } else if (tlDept === 'iGV') {
+          supervisor = 'Azif';
+          supervisorRole = 'LCVP Incoming Global Volunteer';
+        } else if (tlDept === 'oGX') {
+          supervisor = 'Naura Nadifa';
+          supervisorRole = tlCanonical === 'Naura Nadifa' ? 'Local Committee President' : 'LCVP OGX / Team Leader VP OGX';
         }
 
         personMap.set(tlCanonical, {
@@ -1244,13 +1257,15 @@
     const container = $('#member-audit-container');
     if (!container) return;
 
-    // Aggregate by member
+    // Aggregate by member (canonicalized so double roles / nicknames merge into one person)
     const memberMap = {};
     for (const r of state.allResults) {
-      if (!memberMap[r.member]) {
-        memberMap[r.member] = {
-          name: r.member,
-          teamLeader: r.teamLeader,
+      const memKey = canonicalLeaderName(r.member);
+      const tlName = canonicalLeaderName(r.teamLeader);
+      if (!memberMap[memKey]) {
+        memberMap[memKey] = {
+          name: memKey,
+          teamLeader: tlName,
           teamLeaderRole: r.teamLeaderRole,
           teamLeaderTitle: r.teamLeaderTitle,
           isMB: r.isMB,
@@ -1264,7 +1279,7 @@
           missingNps: 0
         };
       }
-      const mb = memberMap[r.member];
+      const mb = memberMap[memKey];
       mb.sheets.add(r.sheetName);
       mb.months.add(r.month);
       mb.total++;
@@ -1379,7 +1394,11 @@
       return;
     }
 
-    const allMemberResults = state.allResults.filter(r => r.member === state.selectedMember);
+    const selectedCanon = canonicalLeaderName(state.selectedMember);
+    let allMemberResults = state.allResults.filter(r => canonicalLeaderName(r.member) === selectedCanon);
+    if (allMemberResults.length === 0) {
+      allMemberResults = state.allResults.filter(r => canonicalLeaderName(r.teamLeader) === selectedCanon);
+    }
     let items = allMemberResults;
 
     // Filter by tab
