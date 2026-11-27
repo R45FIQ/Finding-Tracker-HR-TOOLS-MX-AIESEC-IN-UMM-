@@ -783,6 +783,36 @@
     };
   }
 
+  // Build spreadsheet rows with 1 blank separator row between departments
+  function buildSpreadsheetRows(rows) {
+    const out = [];
+    let prevDept = null;
+    for (const r of rows) {
+      if (prevDept !== null && r.dept !== prevDept) {
+        out.push({
+          no: '',
+          dept: '',
+          name: '',
+          teamLeader: '',
+          status: '',
+          findingNote: '',
+          isSpacer: true
+        });
+      }
+      out.push({
+        no: r.no,
+        dept: r.dept,
+        name: r.name,
+        teamLeader: r.teamLeader,
+        status: r.status,
+        findingNote: r.findingNote,
+        isSpacer: false
+      });
+      prevDept = r.dept;
+    }
+    return out;
+  }
+
   // Sync report data to Google Sheets online (via server & Apps Script webhook)
   async function syncToOnlineGoogleSheet(reportData) {
     try {
@@ -792,14 +822,7 @@
         webhookUrl: state.config.appsScriptWebhookUrl || '',
         stats: reportData.stats,
         period: reportData.period,
-        reportRows: reportData.rows.map(r => ({
-          no: r.no,
-          dept: r.dept,
-          name: r.name,
-          teamLeader: r.teamLeader,
-          status: r.status,
-          findingNote: r.findingNote
-        }))
+        reportRows: buildSpreadsheetRows(reportData.rows)
       };
 
       const res = await fetch('/api/sync-to-google-sheet', {
@@ -851,14 +874,7 @@
         tabName: state.currentReportData.tabName,
         period: state.currentReportData.period,
         stats: state.currentReportData.stats,
-        reportRows: state.currentReportData.rows.map(r => ({
-          no: r.no,
-          dept: r.dept,
-          name: r.name,
-          teamLeader: r.teamLeader,
-          status: r.status,
-          findingNote: r.findingNote
-        }))
+        reportRows: buildSpreadsheetRows(state.currentReportData.rows)
       };
 
       const res = await fetch('/api/export-styled-report', {

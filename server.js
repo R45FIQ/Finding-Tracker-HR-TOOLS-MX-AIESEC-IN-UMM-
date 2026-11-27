@@ -421,7 +421,23 @@ app.post('/api/export-styled-report', async (req, res) => {
     rows.forEach((r, idx) => {
       const rowIdx = 7 + idx;
       const row = ws.getRow(rowIdx);
-      
+      const isSpacer = Boolean(r.isSpacer || (!r.name && !r.status));
+
+      if (isSpacer) {
+        row.height = 16;
+        for (let col = 1; col <= 5; col++) {
+          const cell = row.getCell(col);
+          cell.value = '';
+          cell.border = {
+            top: { style: 'thin', color: { argb: 'FFE8EAED' } },
+            left: { style: 'thin', color: { argb: 'FFE8EAED' } },
+            bottom: { style: 'thin', color: { argb: 'FFE8EAED' } },
+            right: { style: 'thin', color: { argb: 'FFE8EAED' } }
+          };
+        }
+        return;
+      }
+
       const c1 = row.getCell(1);
       c1.value = r.no || (idx + 1);
       c1.alignment = { vertical: 'top', horizontal: 'center' };

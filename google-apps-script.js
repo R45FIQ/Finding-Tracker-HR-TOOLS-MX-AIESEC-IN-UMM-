@@ -108,6 +108,14 @@ function doPost(e) {
 
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i];
+        var isSpacer = Boolean(r.isSpacer || (!r.name && !r.status));
+
+        if (isSpacer) {
+          dataValues.push(["", "", "", "", ""]);
+          statusStyles.push({ bg: "#ffffff", fg: "#202124", isSpacer: true });
+          continue;
+        }
+
         dataValues.push([
           r.no || (i + 1),
           r.name || "",
@@ -131,7 +139,7 @@ function doPost(e) {
           fg = "#137333";
         }
 
-        statusStyles.push({ bg: bg, fg: fg });
+        statusStyles.push({ bg: bg, fg: fg, isSpacer: false });
       }
 
       var dataRange = sheet.getRange(7, 1, dataValues.length, 5);
@@ -149,6 +157,7 @@ function doPost(e) {
 
       // Warnai kolom status (Kolom D)
       for (var k = 0; k < statusStyles.length; k++) {
+        if (statusStyles[k].isSpacer) continue;
         var statusCell = sheet.getRange(7 + k, 4);
         statusCell.setBackground(statusStyles[k].bg);
         statusCell.setFontColor(statusStyles[k].fg);
