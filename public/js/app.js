@@ -314,47 +314,231 @@
     return sheets;
   }
 
-  // Canonical nicknames mapping for team leaders and management board
+  // Exact official report order & spelling requested for spreadsheet output
+  const OFFICIAL_REPORT_ORDER = [
+    "Muh. Fathieh Uzaif",
+    "Camelia Najwa",
+    "Dimas Fadhliansyah N",
+    "Yasmin Raisya Fedora",
+    "Dezvananda Namzha Santoso",
+    "Fatma Ali Maulidawilah",
+    "Tanjung Kinasih Wilujeng",
+    "Naura Nadifa Mustafa",
+    "Tiara Zahrakamalia",
+    "Savatra Eva Nur Rahma Ichsani Putri",
+    "Ashar Haidar Absalom",
+    "Atifah Shafa Kirana",
+    "Salwa Qadasa",
+    "Amrina Rosada",
+    "Rizqa Shafwaty",
+    "Muhammad Sulaiman Rafiq",
+    "Afriana Saputri",
+    "Iyaas Rahaswin",
+    "Vernanda Putra Din'yasyah",
+    "Octavika Rahayu Citra",
+    "Faqih Hoirul Mubarok",
+    "Anggi Apriyani",
+    "Alikatus Safa'aturrohmah",
+    "Navishah Jauharo",
+    "Judistira Haidar",
+    "Anugrah Putra Ramadhan",
+    "Siti Afrima",
+    "Fatwatul Makkiyah",
+    "Shabrina Nayla Farach",
+    "Putrina Alifa Hanan",
+    "Muhammad Rifqi Syafiudin",
+    "Zulkipli",
+    "Maysa Angelina Ridwan",
+    "Muhammad Bintang Al Barid",
+    "Cindy Ameilia",
+    "Sinta Ika Mufida",
+    "Faris Nurrahman",
+    "Muhammad Sulthan Nashir",
+    "Diannurcitra",
+    "Alya Zhafira Athayyah",
+    "Shevanka Davindya Vallensya",
+    "Najwaa Efakita Rayyaa",
+    "Ayatullah Az Zahrawani",
+    "Noufal pramodya",
+    "Aldhini Islami Putri",
+    "Chusnul Amalia",
+    "Jafra Lintang Oreo Dholito",
+    "Ghinaa Ghoitsaa'",
+    "Salma Nur Aisyah",
+    "Sajida Chantika Duannevinsa",
+    "Anisah Fitri",
+    "Angger Ilham Rohadi",
+    "Rodhatul Jannah",
+    "Fiza Syavira Arfilda",
+    "Bintang Ramadhan",
+    "Salwa",
+    "Fetrisia Adinda Delo",
+    "Pradipta Kanahaya Megantara Kurnia",
+    "Muhammad Fathan Abdul Jabbar",
+    "Shofiatul Aziza Syahrani",
+    "Rizky Dwi Andikha",
+    "Shava Anggita Pudianingsih",
+    "Vahreza Ridho Nanda Syahputra",
+    "Shinta Dwi Setyowati",
+    "Madu Bunga Lakey",
+    "Deva Anastasia Putri",
+    "Andoro Arya Seno",
+    "Nabila Mutiara Putri",
+    "Mirna Yulianti",
+    "Adriyan Mulyo Purbo Prakoso",
+    "Fachri Faruq Firdian",
+    "Putra Alvinsyah Harun",
+    "Habib Albar Nasution",
+    "Aqila Qurrota A’yun",
+    "Muhammad Zacky Apriyansyah",
+    "Muhammad Zein",
+    "Keisa Nayla Maharani",
+    "Indira Fauziyah Aisyarah",
+    "Naisya Zahra Qurrota Aini",
+    "Nayla Hanifah Putri Firdaus",
+    "Azka Talitha Putri Teguh",
+    "Ferisa Ayu Ramadhani",
+    "Ratu Carmenita Faizal",
+    "Erna Firda Yanti",
+    "Anindya Rasendriya Ratna Dewanti",
+    "Mokhamad Hery Saputra",
+    "Ahmad Rifaldi daulay"
+  ];
+  const OFFICIAL_ORDER_INDEX = new Map(OFFICIAL_REPORT_ORDER.map((name, idx) => [name, idx]));
+
+  // Canonical nicknames mapping for team leaders, management board, and members
   const LEADER_ALIAS_MAP = {
+    // EB / LCVP / LCP
+    'azif': 'Muh. Fathieh Uzaif',
+    'muh. fathieh uzaif': 'Muh. Fathieh Uzaif',
+    'najwa': 'Camelia Najwa',
+    'dimas': 'Dimas Fadhliansyah N',
+    'yasmin': 'Yasmin Raisya Fedora',
+    'dezva': 'Dezvananda Namzha Santoso',
+    'mima': 'Fatma Ali Maulidawilah',
+    'fatma ali mauladawilah': 'Fatma Ali Maulidawilah',
+    'fatma ali maulidawilah': 'Fatma Ali Maulidawilah',
+    'kinas': 'Tanjung Kinasih Wilujeng',
+    'naura': 'Naura Nadifa Mustafa',
+    'nadifa': 'Naura Nadifa Mustafa',
+    'naura nadifa': 'Naura Nadifa Mustafa',
+    'naura nadifa mustafa': 'Naura Nadifa Mustafa',
+    'lcvp ogx': 'Naura Nadifa Mustafa',
+    'team leader vp ogx': 'Naura Nadifa Mustafa',
+    'tl vp ogx': 'Naura Nadifa Mustafa',
+    'vp ogx': 'Naura Nadifa Mustafa',
+
+    // TM
     'zahra': 'Tiara Zahrakamalia',
     'tiara': 'Tiara Zahrakamalia',
-    'rafiq': 'Muhammad Sulaiman Rafiq',
+    'eva': 'Savatra Eva Nur Rahma Ichsani Putri',
+    'asa': 'Ashar Haidar Absalom',
     'kiana': 'Atifah Shafa Kirana',
     'atifah': 'Atifah Shafa Kirana',
-    'dini': 'Aldhini Islami Putri',
-    'rayya': 'Najwaa Efakita Rayyaa',
-    'lintang': 'Jafra Lintang Oreo Dholito',
-    'judis': 'Judistira Haidar Sabar Pratama',
-    'brina': 'Shabrina Nayla Farach',
-    'anggi': 'Anggi Apriyani',
-    'fariz': 'Faris Nurrahman',
-    'faris': 'Faris Nurrahman',
-    'alya': 'Alya Zhafira Athayyah',
-    'enzy': 'Maysa Angelina Ridwan',
-    'awa': 'Salwa',
-    'salwa': 'Salwa',
+    'amrina': 'Amrina Rosada',
+    'riska': 'Rizqa Shafwaty',
+    'rafiq': 'Muhammad Sulaiman Rafiq',
+    'afri': 'Afriana Saputri',
+    'iyas': 'Iyaas Rahaswin',
+
+    // FGL
     'vernanda': "Vernanda Putra Din'yasyah",
     'vika': 'Octavika Rahayu Citra',
     'faqih': 'Faqih Hoirul Mubarok',
-    'najwa': 'Camelia Najwa',
-    'dimas': 'Dimas Fadhliansyah N',
-    'mima': 'Fatma Ali Mauladawilah',
-    'yasmin': 'Yasmin Raisya Fedora',
-    'kinas': 'Tanjung Kinasih Wilujeng',
-    'dezva': 'Dezvananda Namzha Santoso',
-    'naura': 'Naura Nadifa',
-    'nadifa': 'Naura Nadifa',
-    'naura nadifa': 'Naura Nadifa',
-    'naura nadifa mustafa': 'Naura Nadifa',
-    'lcvp ogx': 'Naura Nadifa',
-    'team leader vp ogx': 'Naura Nadifa',
-    'tl vp ogx': 'Naura Nadifa',
-    'vp ogx': 'Naura Nadifa'
+
+    // ER
+    'anggi': 'Anggi Apriyani',
+    'alika': "Alikatus Safa'aturrohmah",
+    'ivy': 'Navishah Jauharo',
+    'judis': 'Judistira Haidar',
+    'judistira haidar sabar pratama': 'Judistira Haidar',
+    'putra': 'Anugrah Putra Ramadhan',
+    'afrima': 'Siti Afrima',
+    'fatwa': 'Fatwatul Makkiyah',
+    'brina': 'Shabrina Nayla Farach',
+    'nana': 'Putrina Alifa Hanan',
+    'rifqy': 'Muhammad Rifqi Syafiudin',
+    'zul': 'Zulkipli',
+    'jul': 'Zulkipli',
+
+    // BD
+    'enzy': 'Maysa Angelina Ridwan',
+    'ale': 'Cindy Ameilia',
+    'sinta': 'Sinta Ika Mufida',
+    'fariz': 'Faris Nurrahman',
+    'faris': 'Faris Nurrahman',
+    'sulthan': 'Muhammad Sulthan Nashir',
+    'shultan': 'Muhammad Sulthan Nashir',
+    'dian': 'Diannurcitra',
+    'alya': 'Alya Zhafira Athayyah',
+    'sheva': 'Shevanka Davindya Vallensya',
+
+    // MKT
+    'rayya': 'Najwaa Efakita Rayyaa',
+    'azza': 'Ayatullah Az Zahrawani',
+    'naufal': 'Noufal pramodya',
+    'noufal': 'Noufal pramodya',
+    'dini': 'Aldhini Islami Putri',
+    'chusnul': 'Chusnul Amalia',
+    'lintang': 'Jafra Lintang Oreo Dholito',
+    'gigin': "Ghinaa Ghoitsaa'",
+    'salma': 'Salma Nur Aisyah',
+    'vinsa': 'Sajida Chantika Duannevinsa',
+
+    // EWABA
+    'anisah': 'Anisah Fitri',
+    'angger': 'Angger Ilham Rohadi',
+    'anna': 'Rodhatul Jannah',
+    'syavira': 'Fiza Syavira Arfilda',
+    'awa': 'Salwa',
+    'fetris': 'Fetrisia Adinda Delo',
+    'dipta': 'Pradipta Kanahaya Megantara Kurnia',
+    'fathan': 'Muhammad Fathan Abdul Jabbar',
+    'shofi': 'Shofiatul Aziza Syahrani',
+    'dikha': 'Rizky Dwi Andikha',
+    'shava': 'Shava Anggita Pudianingsih',
+    'eza': 'Vahreza Ridho Nanda Syahputra',
+    'shinta': 'Shinta Dwi Setyowati',
+
+    // iGV
+    'madu': 'Madu Bunga Lakey',
+    'deva': 'Deva Anastasia Putri',
+    'aryo': 'Andoro Arya Seno',
+    'nabila': 'Nabila Mutiara Putri',
+    'mirna': 'Mirna Yulianti',
+    'adriyan': 'Adriyan Mulyo Purbo Prakoso',
+    'ali': 'Fachri Faruq Firdian',
+    'alvin': 'Putra Alvinsyah Harun',
+    'albar': 'Habib Albar Nasution',
+    'aqila': 'Aqila Qurrota A’yun',
+    'zacky': 'Muhammad Zacky Apriyansyah',
+    'jay': 'Muhammad Zein',
+    'keisya': 'Keisa Nayla Maharani',
+    'indira': 'Indira Fauziyah Aisyarah',
+
+    // oGX
+    'ica': 'Naisya Zahra Qurrota Aini',
+    'nela': 'Nayla Hanifah Putri Firdaus',
+    'azka': 'Azka Talitha Putri Teguh',
+    'ayu': 'Ferisa Ayu Ramadhani',
+    'ratu': 'Ratu Carmenita Faizal',
+    'firda': 'Erna Firda Yanti',
+    'anindya': 'Anindya Rasendriya Ratna Dewanti',
+    'hery': 'Mokhamad Hery Saputra',
+    'rifal': 'Ahmad Rifaldi daulay'
   };
 
-  function canonicalLeaderName(name) {
+  function canonicalLeaderName(name, sheetName = '') {
     if (!name) return name;
     const lower = name.toLowerCase().trim();
+    const sheetLower = (sheetName || '').toLowerCase();
+    // Disambiguate shared nicknames across different departments
+    if (lower === 'salwa') {
+      return sheetLower.startsWith('tm') ? 'Salwa Qadasa' : 'Salwa';
+    }
+    if (lower === 'bintang') {
+      return sheetLower.startsWith('bd') ? 'Muhammad Bintang Al Barid' : 'Bintang Ramadhan';
+    }
     return LEADER_ALIAS_MAP[lower] || name;
   }
 
@@ -376,12 +560,12 @@
     const memberNpsIssues = new Map();   // memCanonical -> [item]
 
     for (const r of baseline) {
-      const memCanonical = canonicalLeaderName(r.member);
-      const tlCanonical = canonicalLeaderName(r.teamLeader);
+      const memCanonical = canonicalLeaderName(r.member, r.sheetName);
+      const tlCanonical = canonicalLeaderName(r.teamLeader, r.sheetName);
 
       // Register evaluated member
       if (!personMap.has(memCanonical)) {
-        const displayName = canonicalLeaderName(r.member) || r.member;
+        const displayName = memCanonical || r.member;
         personMap.set(memCanonical, {
           name: displayName,
           canonicalName: memCanonical,
@@ -401,13 +585,13 @@
         let supervisor = 'Camelia Najwa';
         let supervisorRole = 'LCVP Talent Management';
         if (tlDept === 'EB') {
-          supervisor = 'Naura Nadifa';
+          supervisor = 'Naura Nadifa Mustafa';
           supervisorRole = 'Local Committee President';
         } else if (tlDept === 'MKT') {
           supervisor = 'Tanjung Kinasih Wilujeng';
           supervisorRole = 'LCVP Marketing';
         } else if (tlDept === 'ER') {
-          supervisor = 'Fatma Ali Mauladawilah';
+          supervisor = 'Fatma Ali Maulidawilah';
           supervisorRole = 'LCVP External Relations';
         } else if (tlDept === 'BD') {
           supervisor = 'Yasmin Raisya Fedora';
@@ -419,11 +603,11 @@
           supervisor = 'Dimas Fadhliansyah N';
           supervisorRole = 'LCVP FGL';
         } else if (tlDept === 'iGV') {
-          supervisor = 'Azif';
+          supervisor = 'Muh. Fathieh Uzaif';
           supervisorRole = 'LCVP Incoming Global Volunteer';
         } else if (tlDept === 'oGX') {
-          supervisor = 'Naura Nadifa';
-          supervisorRole = tlCanonical === 'Naura Nadifa' ? 'Local Committee President' : 'LCVP OGX / Team Leader VP OGX';
+          supervisor = 'Naura Nadifa Mustafa';
+          supervisorRole = tlCanonical === 'Naura Nadifa Mustafa' ? 'Local Committee President' : 'LCVP OGX / Team Leader VP OGX';
         }
 
         personMap.set(tlCanonical, {
@@ -555,17 +739,24 @@
     const statusRank = { 'Perlu revisi': 1, 'Belum isi': 2, 'Lolos': 3 };
 
     rows.sort((a, b) => {
-      // 1. Group by Department order (EB -> TM -> FGL -> ER -> BD -> MKT -> EWABA -> iGV -> oGX)
+      const idxA = OFFICIAL_ORDER_INDEX.has(a.name) ? OFFICIAL_ORDER_INDEX.get(a.name) : 99999;
+      const idxB = OFFICIAL_ORDER_INDEX.has(b.name) ? OFFICIAL_ORDER_INDEX.get(b.name) : 99999;
+
+      // 1. Both in official exact order -> follow exact requested order
+      if (idxA !== 99999 && idxB !== 99999) {
+        return idxA - idxB;
+      }
+
+      // 2. Fallback: Group by Department order (EB -> TM -> FGL -> ER -> BD -> MKT -> EWABA -> iGV -> oGX)
       const dDiff = deptRank(a.dept) - deptRank(b.dept);
       if (dDiff !== 0) return dDiff;
 
-      // 2. Status rank: Perlu revisi -> Belum isi -> Lolos
+      // Listed members appear before any unlisted extras within the same department
+      if (idxA !== idxB) return idxA - idxB;
+
+      // 3. Status rank: Perlu revisi -> Belum isi -> Lolos
       const sDiff = (statusRank[a.status] || 99) - (statusRank[b.status] || 99);
       if (sDiff !== 0) return sDiff;
-
-      // 3. Team Leader first
-      if (a.isTL && !b.isTL) return -1;
-      if (!a.isTL && b.isTL) return 1;
 
       // 4. Alphabetical by Name
       return a.name.localeCompare(b.name);
@@ -1260,8 +1451,8 @@
     // Aggregate by member (canonicalized so double roles / nicknames merge into one person)
     const memberMap = {};
     for (const r of state.allResults) {
-      const memKey = canonicalLeaderName(r.member);
-      const tlName = canonicalLeaderName(r.teamLeader);
+      const memKey = canonicalLeaderName(r.member, r.sheetName);
+      const tlName = canonicalLeaderName(r.teamLeader, r.sheetName);
       if (!memberMap[memKey]) {
         memberMap[memKey] = {
           name: memKey,
@@ -1395,9 +1586,9 @@
     }
 
     const selectedCanon = canonicalLeaderName(state.selectedMember);
-    let allMemberResults = state.allResults.filter(r => canonicalLeaderName(r.member) === selectedCanon);
+    let allMemberResults = state.allResults.filter(r => canonicalLeaderName(r.member, r.sheetName) === selectedCanon);
     if (allMemberResults.length === 0) {
-      allMemberResults = state.allResults.filter(r => canonicalLeaderName(r.teamLeader) === selectedCanon);
+      allMemberResults = state.allResults.filter(r => canonicalLeaderName(r.teamLeader, r.sheetName) === selectedCanon);
     }
     let items = allMemberResults;
 
